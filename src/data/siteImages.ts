@@ -354,17 +354,14 @@ export const siteImages = {
   // Responsive files served separately so new photography does not enlarge the
   // existing single-file application bundle.
   communityPage: {
-    hero: {
-      id: "community-page-hero",
-      src: "/images/community/lake-sunrise-1920.webp",
-      srcSet: "/images/community/lake-sunrise-768.webp 768w, /images/community/lake-sunrise-1280.webp 1280w, /images/community/lake-sunrise-1920.webp 1920w",
-      alt: "Golden light over a misty lake and surrounding woodland",
-      source: "https://mulberry.business-website.com/wp-content/uploads/2026/05/Sunset-video.mp4",
-      credit: "Client website media; still frame extracted at 00:03 from Sunset-video.mp4",
-      license: "Client-published imagery; original usage rights to be confirmed before launch",
-      status: "client-asset",
-      focal: "54% 52%",
-    } satisfies SiteImage,
+    hero: clientImage(
+      "community-page-hero",
+      "community-DJI_0408.jpg",
+      "community-dji-0408",
+      [768, 1280, 1920, 2560],
+      "Aerial view of Mulberry Grove homes and apartments surrounded by woodland",
+      { focal: "50% 65%" },
+    ),
     gather: {
       id: "community-gather-photo",
       src: "/images/community/parent-and-child-695.webp",

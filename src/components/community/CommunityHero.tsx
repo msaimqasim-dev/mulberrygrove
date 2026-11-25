@@ -53,11 +53,11 @@ export function CommunityHero() {
       <div ref={mediaRef} data-community-media className="absolute inset-0">
         <SiteImg
           image={siteImages.communityPage.hero}
-          sizes="100vw"
+          sizes="max(100vw, clamp(39rem, 99svh, 66rem))"
           loading="eager"
           fetchPriority="high"
           width={1920}
-          height={1080}
+          height={1279}
           className="h-full w-full object-cover"
         />
       </div>
