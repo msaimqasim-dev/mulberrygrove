@@ -99,7 +99,7 @@ function PartnersPinned() {
       <div className="partners__stage">
         {partners.items.map((item, i) => (
           <div key={item.name} className={cn("partners__bg", i <= imageIndex && "is-on")} style={{ zIndex: i }}>
-            <SiteImg image={siteImages.partners[item.imageKey]} sizes="100vw" decorative />
+            <SiteImg image={siteImages.partners[item.imageKey]} sizes="max(100vw, 150svh)" decorative />
           </div>
         ))}
         <div aria-hidden="true" className="partners__shade" />

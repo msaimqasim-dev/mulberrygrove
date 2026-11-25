@@ -1,54 +1,47 @@
 /**
- * SITE CONFIGURATION — navigation, homepage anchors, partner URLs and contact details.
- *
- * PHASE 1 (homepage only): the five navigation labels are plain, non-interactive text.
- * Their future routes are kept below for Phase 2. Sources: CONTENT-SOURCES.md.
+ * SITE CONFIGURATION — implemented routes, homepage anchors, partner URLs and
+ * verified contact details.
  */
 
 export const routes = {
   home: "/",
+  vision: "/vision",
+  residential: "/residential",
+  community: "/community",
+  retail: "/retail",
+  contact: "/contact",
 } as const;
+
+/** Official Mulberry Grove site origin, used to generate canonical page URLs. */
+export const siteOrigin = "https://experiencemulberrygrove.com";
 
 /** Homepage section anchors. Navigation labels do NOT link to these. */
 export const anchors = {
   main: "#main",
-  vision: "#vision",
   masterplan: "#masterplan",
-  residential: "#residential",
-  singleFamily: "#single-family-homes",
-  apartments: "#apartment-homes",
-  community: "#community",
-  retail: "#retail",
-  location: "#location",
-  contact: "#contact",
 } as const;
 
 export interface NavItem {
   label: string;
-  /** Route for the future page (Phase 2). Not rendered as a link in Phase 1. */
-  futureRoute: string;
+  /** Internal path for the implemented page. */
+  href: string;
+  enabled?: boolean;
   emphasised?: boolean;
 }
 
-/** Primary navigation, in client order. */
+/** All six implemented destinations in the client's navigation order. */
 export const navigation: NavItem[] = [
-  { label: "Vision", futureRoute: "/vision" },
-  { label: "Residential", futureRoute: "/residential" },
-  { label: "Community", futureRoute: "/community" },
-  { label: "Retail", futureRoute: "/retail" },
-  { label: "Contact Us", futureRoute: "/contact-us", emphasised: true },
+  { label: "Vision", href: routes.vision, enabled: true },
+  { label: "Residential", href: routes.residential, enabled: true },
+  { label: "Community", href: routes.community, enabled: true },
+  { label: "Retail", href: routes.retail, enabled: true },
+  { label: "Contact Us", href: routes.contact, enabled: true, emphasised: true },
 ];
-
-/**
- * PHASE 2 SWITCH. Keep `false` until the inner pages are approved and built.
- * When `true`, Header and Footer render each label as a link to its `futureRoute`.
- */
-export const navigationEnabled: boolean = false;
 
 /* --------------------------------------------------------------------------
    Partner companies
-   Unpublished details (Stone Martin / Greystone phone numbers and emails on the
-   live footer) are intentionally absent — see CLIENT-APPROVAL-CHECKLIST.md §5.
+   Residential contact details are defined in the client-verified contact-page
+   copy in content.ts; the shared configuration preserves the general contacts.
    -------------------------------------------------------------------------- */
 export const partners = {
   woodruff: {
@@ -108,3 +101,6 @@ export const contact = {
 export const copyright = {
   holder: partners.woodruff.name,
 } as const;
+
+/** Existing official privacy policy (valid destination; no new policy page is created). */
+export const privacyPolicyUrl = `${siteOrigin}/privacy-policy`;

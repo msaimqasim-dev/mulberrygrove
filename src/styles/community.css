@@ -1,0 +1,171 @@
+/* Community-only styles. Existing page and shared component rules are unchanged. */
+@layer components {
+  .community-page-section {
+    padding-block: clamp(3.75rem, 6.4vw, 6rem);
+  }
+
+  .community-page-hero {
+    position: relative;
+    height: 66svh;
+    min-height: 26rem;
+    max-height: 44rem;
+    overflow: hidden;
+    color: white;
+    background: var(--color-navy);
+  }
+
+  .community-page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(28 37 48 / 0.37), rgb(28 37 48 / 0.04) 38%, rgb(28 37 48 / 0.38) 75%, rgb(28 37 48 / 0.65));
+  }
+
+  .community-gather-layout {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .community-gather-photo {
+    width: 82%;
+    max-width: 26rem;
+    justify-self: end;
+    aspect-ratio: 16 / 10;
+  }
+
+  .community-nature-images {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .community-nature-main {
+    aspect-ratio: 16 / 10;
+  }
+
+  .community-nature-supports {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .community-nature-trail {
+    aspect-ratio: 4 / 5;
+  }
+
+  .community-nature-life {
+    margin-top: 2rem;
+    aspect-ratio: 4 / 5;
+  }
+
+  .community-map-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    margin-left: auto;
+    margin-right: auto;
+    background: var(--color-cool);
+    cursor: zoom-in;
+  }
+  @media (min-width: 1024px) {
+    .community-page-map-frame {
+      max-width: 22rem;
+      margin-inline: auto;
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  .community-map-button__control {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--color-navy);
+    color: white;
+    transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease;
+  }
+
+  .community-map-button:hover .community-map-button__control {
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+
+  @media (min-width: 768px) {
+    .community-nature-supports {
+      gap: 1.5rem;
+      width: 78%;
+      margin-left: auto;
+    }
+
+    .community-nature-life {
+      margin-top: 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .community-page-hero {
+      height: 70svh;
+      min-height: 30rem;
+    }
+
+    .community-gather-layout {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+
+    .community-gather-heading {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+    }
+
+    .community-gather-copy {
+      grid-column: 7 / span 6;
+      grid-row: 1 / span 2;
+      align-self: center;
+    }
+
+    .community-gather-photo {
+      grid-column: 1 / span 4;
+      grid-row: 2;
+      justify-self: start;
+      width: 100%;
+      max-width: none;
+    }
+
+    .community-nature-images {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 2rem;
+      align-items: start;
+    }
+
+    .community-nature-main {
+      grid-column: 1 / span 7;
+      aspect-ratio: 16 / 9;
+    }
+
+    .community-nature-supports {
+      grid-column: 8 / span 5;
+      width: 100%;
+      gap: 1.5rem;
+      padding-top: 2.5rem;
+    }
+
+    .community-nature-life {
+      margin-top: 4rem;
+    }
+
+    .community-map-button {
+      margin-right: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .community-map-button__control {
+      transition: none;
+    }
+  }
+}

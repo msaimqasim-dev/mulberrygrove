@@ -4,7 +4,7 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import { NavLabel } from "@/components/ui/NavLabel";
 import { content } from "@/data/content";
-import { contact, copyright, navigation, partners } from "@/data/siteConfig";
+import { contact, copyright, navigation, partners, privacyPolicyUrl } from "@/data/siteConfig";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/utils/cn";
 
@@ -37,8 +37,8 @@ function WebsiteLink({ href, company }: { href: string; company: string }) {
  * the large original logo arrives leaf by leaf, then the rule draws and the
  * tagline rises.
  *
- * Contact details come from `contact` in src/data/siteConfig.ts (live site).
- * Navigation labels are non-interactive in Phase 1.
+  * Verified shared contact details come from `siteConfig.ts`; page-specific
+  * contacts and destinations remain on their respective pages.
  */
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
@@ -172,10 +172,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-white/20 py-4 lg:mt-6">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 py-4 lg:mt-6">
           <p className="text-[0.8125rem] tracking-[0.04em] text-white/70">
             © {year} {copyright.holder}
           </p>
+          <a
+            href={privacyPolicyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center text-[0.8125rem] tracking-[0.04em] text-white/75 transition-colors hover:text-white focus-visible:text-white"
+          >
+            <span className="text-link pb-0.5">Privacy Policy</span>
+            <span className="sr-only"> {content.a11y.newTab}</span>
+          </a>
         </div>
       </Container>
     </footer>

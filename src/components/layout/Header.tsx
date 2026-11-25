@@ -4,6 +4,7 @@ import { Logo } from "@/components/ui/Logo";
 import { NavLabel } from "@/components/ui/NavLabel";
 import { content } from "@/data/content";
 import { anchors, navigation, routes } from "@/data/siteConfig";
+import { getCurrentRoute, navigate } from "@/hooks/useRoute";
 import { cn } from "@/utils/cn";
 
 /**
@@ -12,7 +13,7 @@ import { cn } from "@/utils/cn";
  *  • The box and the logo keep the same size in every state, so nothing resizes.
  *  • Desktop: inline navigation. Mobile/tablet: full-screen menu that opens and
  *    closes (aria-expanded, Esc, page made inert while open).
- *  • Navigation labels are non-interactive in Phase 1 (see NavLabel).
+ *  • All six implemented pages are active routes; active page uses underline styling.
  */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -55,9 +56,13 @@ export function Header() {
 
   /** The logo returns to Home. On the homepage this scrolls to the top. */
   const goHome = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     setOpen(false);
+    if (getCurrentRoute() !== routes.home) {
+      navigate(routes.home);
+      return;
+    }
     window.scrollTo({ top: 0 });
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
   };
@@ -102,7 +107,11 @@ export function Header() {
           <ul className="border-t border-white/20">
             {navigation.map((item, i) => (
               <li key={item.label} className="border-b border-white/20" style={{ "--i": i } as CSSProperties}>
-                <NavLabel item={item} className="flex min-h-[4.25rem] items-center py-4 font-display text-[2.125rem] leading-none" />
+                <NavLabel
+                  item={item}
+                  onNavigate={() => setOpen(false)}
+                  className="flex min-h-[4.25rem] items-center py-4 font-display text-[2.125rem] leading-none"
+                />
               </li>
             ))}
           </ul>

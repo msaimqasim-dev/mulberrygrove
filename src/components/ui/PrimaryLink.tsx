@@ -8,8 +8,8 @@ interface Props {
   href?: string;
   onClick?: () => void;
   children: ReactNode;
-  /** "text" = underlined label + arrow; others are solid / outlined buttons. */
-  variant?: "text" | "gold" | "navy" | "outline-light";
+  /** "text" = underlined label + arrow; others are solid buttons. */
+  variant?: "text" | "gold" | "navy";
   /** External partner link: opens in a new tab with a secure rel. */
   external?: boolean;
   /** Extra context for screen readers when several links share a label. */

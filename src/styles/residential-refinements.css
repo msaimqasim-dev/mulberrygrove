@@ -1,0 +1,9 @@
+/* Inner-page-only type adjustment. Existing Homepage card typography is untouched. */
+@layer components {
+  .residential-builder-heading {
+    max-width: 15ch;
+    font-size: clamp(2.65rem, 4vw, 3.9rem);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+}

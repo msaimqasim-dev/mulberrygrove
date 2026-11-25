@@ -1,41 +1,19 @@
-/** Homepage image sources and crop positions. See IMAGE-SOURCES.md. */
+/** Image configuration for the six site pages. */
 import masterplanPreview from "@/assets/masterplan/mulberry-grove-conceptual-master-plan.webp";
 import locationMap from "@/assets/maps/map-location-mulberry-grove.svg";
-import mgAerial from "@/assets/images/MG Aerial.jpg?no-inline";
-import mgAerial360 from "@/assets/images/optimized/MG Aerial-360.jpg?no-inline";
-import mgAerial960 from "@/assets/images/optimized/MG Aerial-960.jpg?no-inline";
-import mgAerial1920 from "@/assets/images/optimized/MG Aerial-1920.jpg?no-inline";
-import mgAerial2560 from "@/assets/images/optimized/MG Aerial-2560.jpg?no-inline";
-import neighborhoodAerial from "@/assets/images/DJI_0390.jpg?no-inline";
-import neighborhoodAerial360 from "@/assets/images/optimized/DJI_0390-360.jpg?no-inline";
-import neighborhoodAerial960 from "@/assets/images/optimized/DJI_0390-960.jpg?no-inline";
-import neighborhoodAerial1920 from "@/assets/images/optimized/DJI_0390-1920.jpg?no-inline";
-import neighborhoodAerial2560 from "@/assets/images/optimized/DJI_0390-2560.jpg?no-inline";
-import poolside from "@/assets/images/poolside 3.jpg?no-inline";
-import poolside360 from "@/assets/images/optimized/poolside 3-360.jpg?no-inline";
-import poolside960 from "@/assets/images/optimized/poolside 3-960.jpg?no-inline";
-import family from "@/assets/images/Family in field.jpg?no-inline";
-import girl from "@/assets/images/Girl with tomatoes.jpg?no-inline";
-import dog from "@/assets/images/Dog by window.jpg?no-inline";
-import stoneMartinAerial from "@/assets/images/Aerial Stone Martin2.jpg?no-inline";
-import apartmentFront from "@/assets/images/front image.jpg?no-inline";
-import sunset from "@/assets/images/Sunset.png?no-inline";
-import woodruffAerial from "@/assets/images/DJI_0405.jpg?no-inline";
-import woodruffAerial960 from "@/assets/images/optimized/DJI_0405-960.jpg?no-inline";
-import woodruffAerial1920 from "@/assets/images/optimized/DJI_0405-1920.jpg?no-inline";
-import woodruffAerial2560 from "@/assets/images/optimized/DJI_0405-2560.jpg?no-inline";
-import apartmentExterior from "@/assets/images/building ext.jpg?no-inline";
-import retailAerial from "@/assets/images/DJI_0175-Pano.jpg?no-inline";
-import retailAerial640 from "@/assets/images/optimized/DJI_0175-Pano-640.jpg?no-inline";
-import retailAerial1280 from "@/assets/images/optimized/DJI_0175-Pano-1280.jpg?no-inline";
-import retailAerial1920 from "@/assets/images/optimized/DJI_0175-Pano-1920.jpg?no-inline";
-import stoneMartinPartner from "@/assets/images/DJI_0381.jpg?no-inline";
-import stoneMartinPartner960 from "@/assets/images/optimized/DJI_0381-960.jpg?no-inline";
-import stoneMartinPartner1920 from "@/assets/images/optimized/DJI_0381-1920.jpg?no-inline";
-import stoneMartinPartner2560 from "@/assets/images/optimized/DJI_0381-2560.jpg?no-inline";
+import visionAerialHero from "@/assets/vision/mulberry-grove-aerial-hero.webp";
+import visionAerialStage01 from "@/assets/vision/mulberry-grove-aerial-stage-01.webp";
+import visionAerialStage02 from "@/assets/vision/mulberry-grove-aerial-stage-02.webp";
+import visionAerialStage03 from "@/assets/vision/mulberry-grove-aerial-stage-03.webp";
+import visionAerialStage04 from "@/assets/vision/mulberry-grove-aerial-stage-04.webp";
+import visionWaterwaySunset from "@/assets/vision/mulberry-grove-waterway-sunset.webp";
+import visionWoodlandCanopy from "@/assets/vision/mulberry-grove-woodland-canopy.webp";
+import residentialAerial from "@/assets/residential/mulberry-grove-residential-aerial.webp";
+import stoneMartinAerial from "@/assets/residential/stone-martin-neighborhood-aerial.webp";
+import greystoneExterior from "@/assets/residential/greystone-apartment-exterior.webp";
 
 export interface SiteImage {
-  /** Replacement identifier (stable key — see IMAGE-SOURCES.md). */
+  /** Stable image identifier. */
   id: string;
   src: string;
   srcSet?: string;
@@ -44,90 +22,94 @@ export interface SiteImage {
   /** Optional small version for thumbnails (falls back to `src`). */
   thumbSrc?: string;
   alt: string;
-  /** Original file or source page. */
+  /** Client filename or source URL. */
   source: string;
   credit: string;
   license: string;
-  status: "temporary-stock" | "client-asset";
+  status: "client-asset";
   /** CSS object-position for cropping, e.g. "50% 70%". */
   focal?: string;
 }
 
-function client(
+// Served as separate static files, like the existing Community and Contact images.
+const CLIENT_IMAGE_DIR = "/images/client/";
+const CLIENT_MASTERPLAN = "19-09-09-mulberry-grove-zoning-master-plan-scaled.jpg";
+
+function clientImage(
   id: string,
-  src: string,
-  filename: string,
+  file: string,
+  slug: string,
+  widths: number[],
   alt: string,
-  options: Pick<SiteImage, "focal" | "srcSet" | "thumbSrc">,
+  options: Pick<SiteImage, "focal" | "fullSrc" | "thumbSrc"> = {},
 ): SiteImage {
+  const url = (width: number) => `${CLIENT_IMAGE_DIR}${slug}-${width}.webp`;
   return {
     id,
-    src,
+    src: url(widths[1]),
+    srcSet: widths.map((width) => `${url(width)} ${width}w`).join(", "),
     alt,
-    source: "src/assets/images/" + filename,
-    credit: "Client-provided photography",
-    license: "Client-provided",
+    source: file,
+    credit: "Client-supplied image",
+    license: "Client-owned",
     status: "client-asset",
     ...options,
   };
 }
 
-const PEXELS_LICENSE = "Pexels License — free to use, attribution not required";
-const DEFAULT_WIDTHS = [640, 960, 1280, 1920];
-
-/** Build a temporary Pexels stock entry with responsive sizes. */
-function stock(
-  id: string,
-  pexelsId: number,
-  alt: string,
-  credit: string,
-  sourceSlug: string,
-  options: { widths?: number[]; focal?: string; ext?: "jpeg" | "png" } = {},
-): SiteImage {
-  const widths = options.widths ?? DEFAULT_WIDTHS;
-  const url = (w: number) =>
-    `https://images.pexels.com/photos/${pexelsId}/pexels-photo-${pexelsId}.${options.ext ?? "jpeg"}?auto=compress&cs=tinysrgb&w=${w}`;
-  return {
-    id,
-    src: url(widths[Math.min(2, widths.length - 1)]),
-    thumbSrc: url(360),
-    srcSet: widths.map((w) => `${url(w)} ${w}w`).join(", "),
-    alt,
-    source: `https://www.pexels.com/photo/${sourceSlug}-${pexelsId}/`,
-    credit: `${credit} / Pexels`,
-    license: PEXELS_LICENSE,
-    status: "temporary-stock",
-    focal: options.focal,
-  };
-}
-
-const HERO_WIDTHS = [768, 1280, 1920, 2560];
-
 export const siteImages = {
   /* 01 — Hero slider (max. 3 slides) ------------------------------------ */
   hero: [
-    client("hero-01", mgAerial, "MG Aerial.jpg", "Aerial view of houses and curving streets surrounded by woodland", {
-      focal: "46% 62%",
-      thumbSrc: mgAerial360,
-      srcSet: [mgAerial960 + " 960w", mgAerial1920 + " 1920w", mgAerial2560 + " 2560w"].join(", "),
-    }),
-    client("hero-02", neighborhoodAerial, "DJI_0390.jpg", "Aerial view of rows of houses bordered by roads and woodland", {
-      focal: "47% 60%",
-      thumbSrc: neighborhoodAerial360,
-      srcSet: [neighborhoodAerial960 + " 960w", neighborhoodAerial1920 + " 1920w", neighborhoodAerial2560 + " 2560w"].join(", "),
-    }),
-    client("hero-03", poolside, "poolside 3.jpg", "Swimming pools and blue umbrellas in front of apartment buildings", {
-      focal: "50% 42%",
-      thumbSrc: poolside360,
-      srcSet: [poolside960 + " 960w", poolside + " 1920w"].join(", "),
-    }),
+    clientImage(
+      "hero-01",
+      "MG Aerial.jpg",
+      "mg-aerial",
+      [768, 1280, 1920, 2560],
+      "Aerial view of homes and apartments among wooded hills",
+      { thumbSrc: `${CLIENT_IMAGE_DIR}mg-aerial-240.webp` },
+    ),
+    clientImage(
+      "hero-02",
+      "DJI_0390.jpg",
+      "dji-0390",
+      [768, 1280, 1920, 2560],
+      "Aerial view of a neighborhood, wooded land and a road junction",
+      { thumbSrc: `${CLIENT_IMAGE_DIR}dji-0390-240.webp` },
+    ),
+    clientImage(
+      "hero-03",
+      "poolside 3.jpg",
+      "poolside-3",
+      [768, 1280, 1920],
+      "Swimming pool and deck with blue umbrellas beside apartment buildings",
+      { thumbSrc: `${CLIENT_IMAGE_DIR}poolside-3-240.webp` },
+    ),
   ],
 
   /* 03 — Welcome --------------------------------------------------------- */
   welcome: {
-    primary: client("welcome-primary", family, "Family in field.jpg", "A family with young children standing and kneeling in a grassy field", { focal: "50% 35%" }),
-    tertiary: client("welcome-tertiary", girl, "Girl with tomatoes.jpg", "A girl holding a tomato beside a produce display", { focal: "53% 40%" }),
-    secondary: client("welcome-secondary", dog, "Dog by window.jpg", "A dog sitting on a sofa and looking out a window", { focal: "51% 55%" }),
+    primary: clientImage(
+      "welcome-primary",
+      "Family in field.jpg",
+      "family-in-field",
+      [360, 695],
+      "A family gathered in a grassy field",
+    ),
+    tertiary: clientImage(
+      "welcome-tertiary",
+      "Girl with tomatoes.jpg",
+      "girl-with-tomatoes",
+      [360, 695],
+      "A girl holding tomatoes",
+      { focal: "50% 30%" },
+    ),
+    secondary: clientImage(
+      "welcome-secondary",
+      "Dog by window.jpg",
+      "dog-by-window",
+      [360, 695],
+      "A dog sitting on a bed and looking out a window",
+    ),
   },
 
   /* 04 — Vision: GENUINE client master plan ------------------------------ */
@@ -135,9 +117,7 @@ export const siteImages = {
     masterplan: {
       id: "vision-masterplan",
       src: masterplanPreview,
-      /** Full-resolution original on the client's live site (lightbox only;
-          falls back to `src` if unreachable). Re-host at launch. */
-      fullSrc: "https://experiencemulberrygrove.com/wp-content/uploads/2021/02/19-09-09-mulberry-grove-zoning-master-plan-scaled.jpg",
+      fullSrc: `${CLIENT_IMAGE_DIR}${CLIENT_MASTERPLAN}`,
       alt: "Conceptual Master Plan for Mulberry Grove, Georgia Highway 315 and Mountain Hill Road, Harris County, Georgia",
       source: "https://experiencemulberrygrove.com/ (“view masterplan” link)",
       credit: "Client asset — Conceptual Master Plan, dated March 12, 2007; revised 9/9/19",
@@ -148,56 +128,65 @@ export const siteImages = {
 
   /* 05 — Residential ----------------------------------------------------- */
   residential: {
-    singleFamily: client("residential-single-family", stoneMartinAerial, "Aerial Stone Martin2.jpg", "Aerial view down a residential street lined with houses and lawns", { focal: "51% 62%" }),
-    apartments: client("residential-apartments", apartmentFront, "front image.jpg", "Front of a light gray apartment building with a sidewalk and lawn", { focal: "56% 54%" }),
+    singleFamily: clientImage(
+      "residential-single-family",
+      "Aerial Stone Martin2.jpg",
+      "aerial-stone-martin2",
+      [640, 960, 1332],
+      "Aerial view along a street lined with single-family homes",
+    ),
+    apartments: clientImage(
+      "residential-apartments",
+      "front image.jpg",
+      "front-image",
+      [640, 960, 1440],
+      "Corner view of a Greystone apartment building and its landscaped lawn",
+    ),
   },
-
-  /* 07 — Community gallery ---------------------------------------------- */
-  community: [
-    stock("community-01", 34613233, "Willow trees reflected in a calm lake", "女子 正真", "serene-lakeside-view-with-willow-trees-reflection"),
-    stock("community-02", 17957752, "A trail winding through green woodland", "Zachary Caraway", "forest-path", { widths: [480, 720, 960] }),
-    stock("community-03", 33769426, "A family walking together on a sunlit path", "Seljan Salimova", "happy-family-walking-on-sunlit-path-at-sunset"),
-    stock("community-04", 38809842, "A park lake reflecting green trees under a sunny sky", "Emre Gencer", "serene-park-lake-with-reflective-calm-waters", { widths: [480, 720, 960] }),
-    stock("community-05", 14039658, "A paved pathway through a green forest", "Byron Ho Jiapeng", "concrete-pathway-in-the-forest"),
-    stock("community-06", 9745205, "A woodland trail in fall color", "Nicole Seidl", "a-pathway-in-the-middle-of-forest", { widths: [480, 720, 960] }),
-    stock("community-07", 5502647, "Green trees beside a still pond", "Mike van Schoonderwalt", "green-trees-near-the-placid-lake"),
-  ],
 
   /* 07 — Development Partners: full-screen backgrounds -- */
   partners: {
-    woodruff: client("partners-woodruff", woodruffAerial, "DJI_0405.jpg", "Aerial view of houses and a road intersection amid dense woodland", {
-      focal: "53% 63%",
-      srcSet: [woodruffAerial960 + " 960w", woodruffAerial1920 + " 1920w", woodruffAerial2560 + " 2560w"].join(", "),
-    }),
-    stoneMartin: client("partners-stone-martin", stoneMartinPartner, "DJI_0381.jpg", "Aerial view of houses, curving streets and a pool beside woodland", {
-      focal: "62% 60%",
-      srcSet: [stoneMartinPartner960 + " 960w", stoneMartinPartner1920 + " 1920w", stoneMartinPartner2560 + " 2560w"].join(", "),
-    }),
-    greystone: client("partners-greystone", apartmentExterior, "building ext.jpg", "Light gray apartment buildings beside a sidewalk and green lawn", { focal: "41% 52%" }),
+    woodruff: clientImage(
+      "partners-woodruff",
+      "DJI_0405.jpg",
+      "dji-0405",
+      [768, 1280, 1920, 2560],
+      "Aerial view of homes, apartment buildings and surrounding woods",
+    ),
+    stoneMartin: clientImage(
+      "partners-stone-martin",
+      "DJI_0381.jpg",
+      "dji-0381",
+      [768, 1280, 1920, 2560],
+      "Aerial view of residential streets and apartment buildings in wooded surroundings",
+    ),
+    greystone: clientImage(
+      "partners-greystone",
+      "building ext.jpg",
+      "building-ext",
+      [768, 1280, 1920],
+      "Greystone apartment buildings beside a sidewalk and lawn",
+    ),
   },
 
-  /* 08 — Gallery: perspective image row (temporary stock, no captions) ----- */
-  gallery: [
-    stock("gallery-01", 34613233, "Willow trees reflected in a calm lake", "女子 正真", "serene-lakeside-view-with-willow-trees-reflection", { widths: [480, 720, 960] }),
-    stock("gallery-02", 17957752, "A trail winding through green woodland", "Zachary Caraway", "forest-path", { widths: [480, 720, 960] }),
-    stock("gallery-03", 33769426, "A family walking together on a sunlit path", "Seljan Salimova", "happy-family-walking-on-sunlit-path-at-sunset", { widths: [480, 720, 960] }),
-    stock("gallery-04", 38809842, "A park lake reflecting green trees under a sunny sky", "Emre Gencer", "serene-park-lake-with-reflective-calm-waters", { widths: [480, 720, 960] }),
-    stock("gallery-05", 14039658, "A paved pathway through a green forest", "Byron Ho Jiapeng", "concrete-pathway-in-the-forest", { widths: [480, 720, 960] }),
-    stock("gallery-06", 9745205, "A woodland trail in fall color", "Nicole Seidl", "a-pathway-in-the-middle-of-forest", { widths: [480, 720, 960] }),
-    stock("gallery-07", 5502647, "Green trees beside a still pond", "Mike van Schoonderwalt", "green-trees-near-the-placid-lake", { widths: [480, 720, 960] }),
-    stock("gallery-08", 17287255, "Aerial view of a lake surrounded by dense forest", "Siarhei Nester", "birds-eye-view-of-lake-in-forest", { widths: [480, 720, 960] }),
-    stock("gallery-09", 8764288, "Sunlit trees beside a lake", "Darina Belonogova", "green-trees-beside-a-lake", { widths: [480, 720, 960] }),
-  ],
-
   /* 05 — Community & Location teaser ---- */
-  communityTeaser: client("community-teaser", sunset, "Sunset.png", "Pink and orange sunset reflected in water framed by woodland", { focal: "59% 58%" }),
+  communityTeaser: clientImage(
+    "community-teaser",
+    "Sunset.png",
+    "sunset-waterway",
+    [640, 960, 1313],
+    "A colorful sunset reflected in a wooded waterway",
+  ),
 
   /* 08 — Retail ------------------------------------- */
   retail: {
-    primary: client("retail-primary", retailAerial, "DJI_0175-Pano.jpg", "Aerial view of a cleared construction site beside a road and woodland", {
-      focal: "50% 64%",
-      srcSet: [retailAerial640 + " 640w", retailAerial1280 + " 1280w", retailAerial1920 + " 1920w"].join(", "),
-    }),
+    primary: clientImage(
+      "retail-primary",
+      "DJI_0175-Pano.jpg",
+      "dji-0175-pano",
+      [768, 1280, 1920],
+      "Aerial view of cleared land, grading and surrounding woods",
+    ),
   },
 
   /* 09 — Location: GENUINE client map ----------------------------------- */
@@ -213,17 +202,236 @@ export const siteImages = {
     } satisfies SiteImage,
   },
 
-  /* 10 — Development image story (concept-only, no captions) ------------ */
-  development: [
-    stock("development-01", 28186689, "Aerial view of open countryside with fields, woodland and a lake", "Stepan Vrany", "aerial-view-of-a-lake-and-farmland-in-the-middle-of-a-forest"),
-    stock("development-02", 20434948, "Aerial view of leveled ground beside a road and forest", "Raju Shrestha", "pile-of-stones-on-a-leveled-area-by-the-road"),
-    stock("development-03", 14823595, "Aerial view of a road winding through trees beside a pond", "Pok Rie", "abandoned-industrial-district"),
-    stock("development-04", 38060014, "Aerial view of land with roads, ponds and buildings", "Bill F", "aerial-view-of-expansive-farmland-during-daytime"),
-    stock("development-05", 11701518, "Aerial view of a residential area and road junction surrounded by greenery", "Daniel Ellis", "an-aerial-photography-of-a-residential-area-near-the-highway"),
-  ],
+  /* VISION PAGE (/vision) — authentic bundled client assets -------------- */
+  visionPage: {
+    hero: {
+      id: "vision-page-hero",
+      src: visionAerialHero,
+      alt: "Aerial view of Mulberry Grove residences and apartment homes surrounded by forested acreage in Harris County, Georgia",
+      source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/DJI_0405-scaled.jpg",
+      credit: "Client asset — Mulberry Grove aerial photograph (DJI_0405)",
+      license: "Client-owned",
+      status: "client-asset",
+      focal: "50% 56%",
+    } satisfies SiteImage,
 
-  /* 11 — Final CTA ------------------------------------------------------- */
-  finalCTA: {
-    background: stock("final-cta", 6020280, "Aerial view of a still pond beside woodland on a misty morning", "Ollie Craig", "small-pond-near-woods-and-grassy-meadow-in-misty-autumn", { widths: HERO_WIDTHS }),
+    peace: {
+      primary: {
+        id: "vision-peace-primary",
+        src: visionWaterwaySunset,
+        alt: "Calm tree-lined water under a warm evening sky",
+        source: "https://mulberry.business-website.com/wp-content/uploads/2026/05/Sunset.png",
+        credit: "Client asset — Mulberry Grove website media library",
+        license: "Client-owned",
+        status: "client-asset",
+      } satisfies SiteImage,
+
+      secondary: {
+        id: "vision-peace-secondary",
+        src: visionWoodlandCanopy,
+        alt: "Sunlight filtering through green woodland leaves",
+        source: "https://experiencemulberrygrove.com/wp-content/uploads/2020/05/hero.jpg",
+        credit: "Client asset — live Mulberry Grove website",
+        license: "Client-owned",
+        status: "client-asset",
+      } satisfies SiteImage,
+    },
+
+    masterplan: {
+      id: "vision-page-masterplan",
+      src: `${CLIENT_IMAGE_DIR}${CLIENT_MASTERPLAN}`,
+      alt: "Conceptual Master Plan for Mulberry Grove, Georgia Highway 315 and Mountain Hill Road, Harris County, Georgia",
+      source: CLIENT_MASTERPLAN,
+      credit: "Client asset — Conceptual Master Plan, dated March 12, 2007; revised 9/9/19",
+      license: "Client-owned",
+      status: "client-asset",
+    } satisfies SiteImage,
+
+    photography: [
+      {
+        id: "vision-aerial-01",
+        src: visionAerialStage01,
+        thumbSrc: visionAerialStage01,
+        alt: "Aerial view of early site groundwork and entrance road surrounded by forest at Mulberry Grove",
+        source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/DJI_0159-Pano-scaled.jpg",
+        credit: "Client asset — Mulberry Grove aerial photograph (DJI_0159-Pano)",
+        license: "Client-owned",
+        status: "client-asset",
+      },
+      {
+        id: "vision-aerial-02",
+        src: visionAerialStage02,
+        thumbSrc: visionAerialStage02,
+        alt: "Aerial view of residential construction along the main avenue at Mulberry Grove",
+        source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/DJI_0020-Pano-scaled-e1762361883229.jpg",
+        credit: "Client asset — Mulberry Grove aerial photograph (DJI_0020-Pano)",
+        license: "Client-owned",
+        status: "client-asset",
+      },
+      {
+        id: "vision-aerial-03",
+        src: visionAerialStage03,
+        thumbSrc: visionAerialStage03,
+        alt: "Aerial view of residential streets and surrounding woodland at Mulberry Grove",
+        source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/3.30.22-Georgia-Trend-MG-Aerial-Photo-scaled-e1762361868335.jpg",
+        credit: "Client asset — Mulberry Grove aerial photograph",
+        license: "Client-owned",
+        status: "client-asset",
+      },
+      {
+        id: "vision-aerial-04",
+        src: visionAerialStage04,
+        thumbSrc: visionAerialStage04,
+        alt: "Aerial view of single-family homes, apartment buildings, and surrounding green forest canopy at Mulberry Grove",
+        source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/DJI_0390-scaled.jpg",
+        credit: "Client asset — Mulberry Grove aerial photograph (DJI_0390)",
+        license: "Client-owned",
+        status: "client-asset",
+      },
+    ] satisfies SiteImage[],
+  },
+
+  /* RETAIL PAGE (/retail) — centralized client assets ------------------ */
+  retailPage: {
+    hero: clientImage(
+      "retail-page-hero",
+      "DJI_0964-Pano.jpg",
+      "dji-0964-pano",
+      [768, 1280, 1920, 2560],
+      "Aerial view of a graded commercial site and access roads amid woodland",
+    ),
+    businessCenter: clientImage(
+      "retail-business-center",
+      "DJI_0954-Pano.jpg",
+      "dji-0954-pano",
+      [768, 1280, 1920],
+      "Aerial view of cleared land beside a highway and wooded areas",
+    ),
+    siteSelector: clientImage(
+      "retail-site-selector",
+      "Site Selector image 2.14.png",
+      "site-selector-2-14",
+      [768, 1440, 1920],
+      "February 14, 2025 Site Selector showing outlined commercial parcels at Mulberry Grove",
+      { fullSrc: `${CLIENT_IMAGE_DIR}site-selector-2-14.png` },
+    ),
+  },
+
+  /* RESIDENTIAL PAGE (/residential) — client media-library assets --------
+     Source: client test site media library (mulberry.business-website.com).
+     Alt text describes only what is pictured. */
+  residentialPage: {
+    hero: {
+      id: "residential-page-hero",
+      src: residentialAerial,
+      alt: "Aerial view of homes and apartment buildings set among wooded land at Mulberry Grove",
+      source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/DJI_0381-scaled.jpg",
+      credit: "Client asset — Mulberry Grove aerial photograph (DJI_0381)",
+      license: "Client-owned",
+      status: "client-asset",
+      focal: "50% 60%",
+    } satisfies SiteImage,
+    stoneMartin: {
+      id: "residential-stone-martin",
+      src: stoneMartinAerial,
+      alt: "Aerial view of single-family homes along tree-lined neighborhood streets",
+      source: "https://mulberry.business-website.com/wp-content/uploads/2026/05/Aerial-Stone-Martin2.png",
+      credit: "Client asset — client media library (Aerial-Stone-Martin2)",
+      license: "Client-owned",
+      status: "client-asset",
+    } satisfies SiteImage,
+    greystone: {
+      id: "residential-greystone",
+      src: greystoneExterior,
+      alt: "Exterior of a three-story apartment building with a landscaped lawn",
+      source: "https://mulberry.business-website.com/wp-content/uploads/2026/05/front-ext.jpg",
+      credit: "Client asset — client media library (Greystone apartment images)",
+      license: "Client-owned",
+      status: "client-asset",
+    } satisfies SiteImage,
+  },
+
+  // Responsive files served separately so new photography does not enlarge the
+  // existing single-file application bundle.
+  communityPage: {
+    hero: {
+      id: "community-page-hero",
+      src: "/images/community/lake-sunrise-1920.webp",
+      srcSet: "/images/community/lake-sunrise-768.webp 768w, /images/community/lake-sunrise-1280.webp 1280w, /images/community/lake-sunrise-1920.webp 1920w",
+      alt: "Golden light over a misty lake and surrounding woodland",
+      source: "https://mulberry.business-website.com/wp-content/uploads/2026/05/Sunset-video.mp4",
+      credit: "Client website media; still frame extracted at 00:03 from Sunset-video.mp4",
+      license: "Client-published imagery; original usage rights to be confirmed before launch",
+      status: "client-asset",
+      focal: "54% 52%",
+    } satisfies SiteImage,
+    gather: {
+      id: "community-gather-photo",
+      src: "/images/community/parent-and-child-695.webp",
+      srcSet: "/images/community/parent-and-child-420.webp 420w, /images/community/parent-and-child-695.webp 695w",
+      alt: "A parent holding a young child in a sunlit meadow",
+      source: "https://experiencemulberrygrove.com/wp-content/uploads/2020/08/image-overview-01.jpg",
+      credit: "Client live-site lifestyle imagery; no claim about the photographed location",
+      license: "Client-published imagery",
+      status: "client-asset",
+      focal: "50% 27%",
+    } satisfies SiteImage,
+    nature: {
+      landscape: {
+        id: "community-nature-landscape",
+        src: "/images/community/woodland-and-lakes-1440.webp",
+        srcSet: "/images/community/woodland-and-lakes-768.webp 768w, /images/community/woodland-and-lakes-1440.webp 1440w",
+        alt: "Aerial view of wooded land and lakes beside the roads around Mulberry Grove",
+        source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/660A7710-scaled.jpg",
+        credit: "Client website media library, photograph 660A7710",
+        license: "Client-published imagery",
+        status: "client-asset",
+        focal: "64% 18%",
+      } satisfies SiteImage,
+      trail: clientImage(
+        "community-nature-trail",
+        "Sunset.jpeg",
+        "sunset-nature",
+        [480, 768, 1024],
+        "Sunset over a winding waterway surrounded by trees",
+        { focal: "57% 50%" },
+      ),
+      lifestyle: {
+        id: "community-nature-lifestyle",
+        src: "/images/community/family-outdoors-695.webp",
+        srcSet: "/images/community/family-outdoors-420.webp 420w, /images/community/family-outdoors-695.webp 695w",
+        alt: "A family spending time together outdoors in a grassy field",
+        source: "https://experiencemulberrygrove.com/wp-content/uploads/2020/12/image-location-02.jpg",
+        credit: "Client live-site lifestyle imagery; no claim about the photographed location",
+        license: "Client-published imagery",
+        status: "client-asset",
+        focal: "50% 42%",
+      } satisfies SiteImage,
+    },
+
+    locationMap: {
+      id: "community-location-map",
+      src: locationMap,
+      alt: "Mulberry Grove location map showing Exit 19 on Interstate I-185 near Georgia Highway 315, north of Columbus",
+      source: "https://experiencemulberrygrove.com/wp-content/uploads/2020/08/map-location-mulberry-grove.svg",
+      credit: "Original location map from the live Mulberry Grove website, unchanged",
+      license: "Client-owned",
+      status: "client-asset",
+    } satisfies SiteImage,
+  },
+  /* CONTACT PAGE (/contact) — client aerial hero ------------------------ */
+  contactPage: {
+    hero: {
+      id: "contact-page-hero",
+      src: "/images/contact/community-landscape-1920.webp",
+      srcSet:
+        "/images/contact/community-landscape-768.webp 768w, /images/contact/community-landscape-1280.webp 1280w, /images/contact/community-landscape-1920.webp 1920w",
+      alt: "Aerial view of wooded land and roads around Mulberry Grove",
+      source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/660A7742-scaled.jpg",
+      credit: "Client website media library, photograph 660A7742",
+      license: "Client-published imagery",
+      status: "client-asset",
+      focal: "50% 42%",
+    } satisfies SiteImage,
   },
 } as const;

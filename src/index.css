@@ -5,7 +5,6 @@
    Official brand palette (Brand Guide): Navy #003C71 · Cool Gray #D9D9D6 ·
    Muted Gold #D0C883. Neutrals are supporting colours only.
    Typography pairing is PROVISIONAL pending client approval.
-   See DESIGN-SYSTEM.md.
    ========================================================================== */
 @theme {
   --color-navy: #003c71;
@@ -262,15 +261,6 @@
   .btn--navy:hover {
     background: var(--color-ink);
   }
-  .btn--outline-light {
-    border-color: rgb(255 255 255 / 0.55);
-    color: #fff;
-  }
-  .btn--outline-light:hover {
-    background: #fff;
-    border-color: #fff;
-    color: var(--color-navy);
-  }
 
   .link-arrow {
     display: inline-flex;
@@ -434,7 +424,8 @@
     transition: transform 0.35s var(--ease-out);
   }
   .nav-link:hover::after,
-  .nav-link:focus-visible::after {
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current="page"]::after {
     transform: scaleX(1);
     transform-origin: left;
   }
@@ -608,48 +599,6 @@
     margin-inline: 0.6em;
     color: var(--color-gold);
   }
-  /* ---- Discovery navigation -------------------------------------------- */
-  .discovery-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 100%;
-    padding-block: clamp(1.5rem, 3.2vw, 2.75rem);
-    transition: background-color 0.35s ease;
-  }
-  .discovery-item::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--color-gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.6s var(--ease-out);
-  }
-  .discovery-item:hover::after,
-  .discovery-item:focus-visible::after {
-    transform: scaleX(1);
-  }
-  .discovery-item svg {
-    transition: transform var(--dur-hover) var(--ease-out);
-  }
-  .discovery-item:hover svg {
-    transform: translateX(6px);
-  }
-  @media (min-width: 768px) {
-    .discovery-item {
-      padding-inline: clamp(1.25rem, 2.4vw, 2.5rem);
-    }
-    .discovery-item:hover {
-      background: rgb(217 217 214 / 0.28);
-    }
-  }
-
   /* ---- Masterplan preview (compact; no scroll pinning) ------------------ */
   .plan-preview {
     width: 100%;
@@ -749,115 +698,7 @@
     transform: translate(3px, -3px);
   }
 
-  /* ---- Galleries -------------------------------------------------------- */
-  .gallery__track {
-    --gap: clamp(0.75rem, 1.6vw, 1.5rem);
-    position: relative;
-    display: flex;
-    gap: var(--gap);
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    cursor: grab;
-  }
-  .gallery__track::-webkit-scrollbar {
-    display: none;
-  }
-  .gallery__track::before,
-  .gallery__track::after {
-    content: "";
-    flex: 0 0 var(--edge);
-  }
-  .gallery[data-dragging] .gallery__track {
-    cursor: grabbing;
-    scroll-snap-type: none !important;
-    scroll-behavior: auto;
-    user-select: none;
-  }
-  .gallery__item {
-    position: relative;
-    flex: 0 0 auto;
-    overflow: hidden;
-    background: var(--color-cool);
-  }
-  .gallery__item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1.2s var(--ease-out);
-    -webkit-user-drag: none;
-    user-select: none;
-  }
-
-  /* editorial: mixed crops, free drag */
-  .gallery--editorial .gallery__track {
-    --edge: calc(max(var(--gutter), (100% - var(--container)) / 2) - var(--gap));
-    height: clamp(16.5rem, 40vw, 35rem);
-    scroll-padding-inline: var(--gutter);
-  }
-  .gallery--editorial .gallery__item {
-    max-width: 82vw;
-    transition: transform 0.5s var(--ease-out);
-  }
-  .gallery--editorial .gallery__item[data-shape="landscape"] {
-    height: 100%;
-    aspect-ratio: 3 / 2;
-  }
-  .gallery--editorial .gallery__item[data-shape="portrait"] {
-    height: 82%;
-    aspect-ratio: 3 / 4;
-  }
-  .gallery--editorial .gallery__item[data-align="end"] {
-    align-self: flex-end;
-  }
-  .gallery--editorial .gallery__item[data-align="start"] {
-    align-self: flex-start;
-  }
-  .gallery--editorial .gallery__item:hover img {
-    transform: scale(1.045);
-  }
-  .gallery--editorial[data-dragging] .gallery__item {
-    transform: scale(0.985);
-  }
-  @media (pointer: coarse) {
-    .gallery--editorial .gallery__track {
-      scroll-snap-type: x proximity;
-    }
-    .gallery--editorial .gallery__item {
-      scroll-snap-align: start;
-    }
-  }
-
-  /* spotlight: one dominant image with adjacent previews */
-  .gallery--spotlight .gallery__track {
-    --item-w: min(72vw, 66rem);
-    --edge: calc((100% - var(--item-w)) / 2 - var(--gap));
-    scroll-snap-type: x mandatory;
-  }
-  .gallery--spotlight .gallery__item {
-    flex-basis: var(--item-w);
-    aspect-ratio: 16 / 9;
-    scroll-snap-align: center;
-    opacity: 0.38;
-    transform: scale(0.94);
-    transition:
-      opacity 0.7s var(--ease-out),
-      transform 0.7s var(--ease-out);
-  }
-  .gallery--spotlight .gallery__item.is-active {
-    opacity: 1;
-    transform: none;
-  }
-  @media (max-width: 767px) {
-    .gallery--spotlight .gallery__track {
-      --item-w: 84vw;
-    }
-    .gallery--spotlight .gallery__item {
-      aspect-ratio: 4 / 3;
-    }
-  }
+  /* ---- Gallery progress ------------------------------------------------- */
   .gallery__progress {
     position: relative;
     height: 1px;
@@ -872,45 +713,6 @@
     background: var(--color-navy);
     transform-origin: left;
     transition: transform 0.5s var(--ease-out);
-  }
-
-  /* ---- Location map ----------------------------------------------------- */
-  .map-pulse {
-    /* Centre of the Exit 19 marker in the client's own map artwork
-       (218.25, 699.35 in a 695 × 915 viewBox). */
-    position: absolute;
-    left: 31.4%;
-    top: 76.43%;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-  }
-  .map-pulse::before,
-  .map-pulse::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 3rem;
-    height: 3rem;
-    margin: -1.5rem;
-    border: 1.5px solid var(--color-navy);
-    border-radius: 9999px;
-    opacity: 0;
-    animation: map-pulse 3.6s var(--ease-out) infinite;
-  }
-  .map-pulse::after {
-    animation-delay: 1.8s;
-  }
-  @keyframes map-pulse {
-    0% {
-      transform: scale(0.2);
-      opacity: 0.75;
-    }
-    100% {
-      transform: scale(1);
-      opacity: 0;
-    }
   }
 
   /* ---- Lightbox --------------------------------------------------------- */
@@ -981,17 +783,11 @@
   .image-reveal__media,
   .image-reveal__media > img,
   .image-reveal > :not(.image-reveal__clip),
-  .gallery__item,
-  .gallery__item img,
-  .mg-mobile-menu li,
-  .vision-chapter {
+  .mg-mobile-menu li {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     transition: none !important;
-  }
-  .map-pulse {
-    display: none;
   }
   .rg-line,
   .rg-rise,
@@ -1009,7 +805,6 @@
   }
   .btn svg,
   .link-arrow svg,
-  .discovery-item svg,
   .mg-logo {
     transition: none !important;
   }
@@ -1017,7 +812,7 @@
 
 /* ==========================================================================
    PASS 3 — hero thumbnails · three-image welcome · expanding residential cards
-   · pinned partners story · perspective gallery · footer reveal
+   · pinned partners story · footer reveal
    ========================================================================== */
 @layer components {
   /* The page sits above the footer so it can slide away and uncover it. */
@@ -1341,33 +1136,6 @@
     --n: 3;
   }
 
-  /* ---- Gallery: perspective ribbon --------------------------------------- */
-  .ribbon {
-    position: relative;
-    height: clamp(24rem, min(78svh, 105vw), 46rem);
-    overflow: hidden;
-    overflow: clip;
-    perspective: clamp(520px, 84vw, 1250px);
-    perspective-origin: 50% 50%;
-  }
-  .ribbon__item {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: clamp(10.5rem, 20vw, 19rem);
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: var(--color-cool);
-    opacity: 0;
-    backface-visibility: hidden;
-    will-change: transform, opacity;
-  }
-  .ribbon__item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
   /* ---- Footer: reveal + large logo ---------------------------------------- */
   .mg-footer {
     position: relative;
@@ -1489,6 +1257,255 @@
   }
   .mg-footer__panel {
     clip-path: none !important;
+  }
+}
+
+/* ==========================================================================
+   VISION PAGE (/vision) — compact editorial sections, single-image hero,
+   architectural masterplan mat, and authentic development photography gallery
+   ========================================================================== */
+@layer components {
+  .mg-footer nav a:hover,
+  .mg-footer nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.32em;
+  }
+
+  /* 60–70px mobile → 80–110px desktop section rhythm */
+  .vision-section {
+    padding-block: clamp(3.875rem, 6.8vw, 6.25rem);
+  }
+
+  /* 75–80vh desktop single-image hero */
+  .vision-hero {
+    position: relative;
+    height: 68svh;
+    min-height: 27rem;
+    max-height: 44rem;
+    overflow: hidden;
+    background: var(--color-navy);
+    color: #fff;
+  }
+  @media (min-width: 1024px) {
+    .vision-hero {
+      height: 78svh;
+      min-height: 33rem;
+      max-height: 48rem;
+    }
+  }
+  .vision-hero__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgb(28 37 48 / 0.54) 0%, rgb(28 37 48 / 0.14) 30%, rgb(28 37 48 / 0.22) 56%, rgb(28 37 48 / 0.82) 100%),
+      linear-gradient(90deg, rgb(28 37 48 / 0.36) 0%, rgb(28 37 48 / 0) 60%);
+  }
+
+  /* Complete masterplan presentation mat */
+  .vision-plan-sheet {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: #fff;
+    border: 1px solid var(--rule);
+    cursor: zoom-in;
+    transition: border-color var(--dur-hover) ease;
+  }
+  .vision-plan-sheet:hover {
+    border-color: rgb(0 60 113 / 0.45);
+  }
+  .vision-plan-sheet__frame {
+    width: min(100%, 21rem);
+    aspect-ratio: 1463 / 2560;
+  }
+  @media (min-width: 1024px) {
+    .vision-plan-sheet__frame {
+      width: auto;
+      height: clamp(24rem, 52vh, 32rem);
+    }
+  }
+  .vision-plan-sheet__frame .image-reveal__media > img {
+    object-fit: contain;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .vision-plan-sheet:hover .vision-plan-sheet__frame .image-reveal__media > img {
+    transform: scale(1.025);
+  }
+  .vision-plan-sheet__badge {
+    position: absolute;
+    right: 0.875rem;
+    top: 0.875rem;
+    z-index: 2;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    background: var(--color-navy);
+    color: #fff;
+    transition:
+      background-color var(--dur-hover) ease,
+      color var(--dur-hover) ease;
+  }
+  .vision-plan-sheet:hover .vision-plan-sheet__badge {
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+
+  /* Development photography gallery */
+  .vision-gallery-stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-cool);
+    touch-action: pan-y;
+  }
+  @media (min-width: 1024px) {
+    .vision-gallery-stage {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  .vision-gallery-stage__slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.75s var(--ease-out),
+      visibility 0s linear 0.75s;
+  }
+  .vision-gallery-stage__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.75s var(--ease-out),
+      visibility 0s;
+  }
+  .vision-gallery-stage__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.045);
+    transition: transform 1.2s var(--ease-out);
+  }
+  .vision-gallery-stage__slide.is-active img {
+    transform: scale(1);
+  }
+
+  .vision-gallery-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--color-cool);
+    opacity: 0.62;
+    transition:
+      opacity 0.35s ease,
+      border-color 0.35s ease;
+  }
+  @media (min-width: 1024px) {
+    .vision-gallery-thumb {
+      aspect-ratio: auto;
+    }
+  }
+  .vision-gallery-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease-out);
+  }
+  .vision-gallery-thumb:hover,
+  .vision-gallery-thumb:focus-visible {
+    opacity: 0.95;
+  }
+  .vision-gallery-thumb:hover img {
+    transform: scale(1.06);
+  }
+  .vision-gallery-thumb.is-active {
+    opacity: 1;
+    border-color: var(--color-navy);
+  }
+  .vision-gallery-thumb__num {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.45rem;
+    padding: 0.125rem 0.375rem;
+    background: rgb(28 37 48 / 0.62);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+  }
+  .vision-gallery-thumb__bar {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .vision-gallery-thumb.is-active .vision-gallery-thumb__bar {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-plan-sheet__frame .image-reveal__media > img,
+  .vision-gallery-stage__slide,
+  .vision-gallery-stage__slide img,
+  .vision-gallery-thumb,
+  .vision-gallery-thumb img,
+  .vision-gallery-thumb__bar {
+    transition: none !important;
+  }
+  .vision-gallery-stage__slide img,
+  .vision-gallery-thumb img {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESIDENTIAL PAGE (/residential)
+   ========================================================================== */
+@layer components {
+  .residential-section {
+    padding-block: clamp(3.75rem, 6.4vw, 6rem);
+  }
+  .residential-hero {
+    position: relative;
+    height: 62svh;
+    min-height: 25rem;
+    max-height: 40rem;
+    overflow: hidden;
+    background: var(--color-navy);
+    color: #fff;
+  }
+  @media (min-width: 1024px) {
+    .residential-hero {
+      height: 70svh;
+      min-height: 30rem;
+      max-height: 44rem;
+    }
+  }
+  .residential-feature__image {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+  }
+  @media (min-width: 1024px) {
+    .residential-feature__image {
+      aspect-ratio: auto;
+      height: clamp(26rem, 58vh, 34rem);
+    }
   }
 }
 

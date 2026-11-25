@@ -1,0 +1,245 @@
+/* Retail page utilities. All shared global styles are unchanged. */
+@layer components {
+  .retail-section {
+    padding-block: clamp(3.75rem, 6.4vw, 6rem);
+  }
+
+  /* 01 Hero */
+  .retail-hero {
+    position: relative;
+    height: 66svh;
+    min-height: 26rem;
+    max-height: 42rem;
+    overflow: hidden;
+    background: var(--color-navy);
+    color: #fff;
+  }
+  @media (min-width: 1024px) {
+    .retail-hero {
+      height: 70svh;
+      min-height: 30rem;
+      max-height: 45rem;
+    }
+  }
+  .retail-hero__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgb(28 37 48 / 0.62) 0%, rgb(28 37 48 / 0.28) 28%, rgb(28 37 48 / 0.1) 52%, rgb(28 37 48 / 0.48) 74%, rgb(28 37 48 / 0.78) 100%),
+      linear-gradient(90deg, rgb(28 37 48 / 0.32) 0%, rgb(28 37 48 / 0) 58%);
+  }
+  .retail-hero__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: clamp(2.25rem, 6vh, 4rem);
+    padding-top: 7rem;
+  }
+
+  /* 02 — Experiences Every Day */
+  .retail-intro-grid {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+  }
+  .retail-intro-heading {
+    max-width: 100%;
+  }
+  .retail-intro-body {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .retail-intro-photo {
+    width: 100%;
+    aspect-ratio: 16 / 8.75;
+  }
+  @media (min-width: 1024px) {
+    .retail-intro-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2.5rem;
+      column-gap: 2rem;
+      align-items: start;
+    }
+    .retail-intro-heading {
+      grid-column: 1 / span 5;
+    }
+    .retail-intro-body {
+      grid-column: 7 / span 6;
+      gap: 1.5rem;
+    }
+  }
+
+  /* 03 — Commercial Site Selector */
+  .retail-selector {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: clamp(1.1rem, 3vw, 2rem);
+    background: #fff;
+    border: 1px solid var(--rule);
+    cursor: zoom-in;
+    transition: border-color var(--dur-hover) ease;
+  }
+  .retail-selector:hover,
+  .retail-selector:focus-visible {
+    border-color: rgb(0 60 113 / 0.5);
+  }
+  .retail-selector__frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1215 / 716;
+  }
+  .retail-selector__frame .image-reveal__media > img {
+    object-fit: contain;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .retail-selector:hover .retail-selector__frame .image-reveal__media > img {
+    transform: scale(1.025);
+  }
+  .retail-selector__control {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    background: var(--color-navy);
+    color: #fff;
+    transition:
+      background-color var(--dur-hover) ease,
+      color var(--dur-hover) ease;
+  }
+  .retail-selector:hover .retail-selector__control,
+  .retail-selector:focus-visible .retail-selector__control {
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+
+  /* 04 — Commercial Land Inquiry */
+  .retail-contacts {
+    padding-block: clamp(4rem, 6.8vw, 6.5rem);
+  }
+  .retail-contacts__title {
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+  .retail-contacts__rule {
+    display: block;
+    height: 1px;
+    background: rgb(255 255 255 / 0.32);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s var(--ease-out) 0.18s;
+  }
+  .retail-contacts.is-shown .retail-contacts__rule,
+  .retail-contacts:focus-within .retail-contacts__rule {
+    transform: scaleX(1);
+  }
+  .retail-contacts__grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.25rem;
+  }
+  @media (min-width: 768px) {
+    .retail-contacts__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.5rem;
+    }
+  }
+  .retail-contact-person {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.95s var(--ease-out) var(--d, 0.25s),
+      transform 0.95s var(--ease-out) var(--d, 0.25s);
+  }
+  .retail-contacts.is-shown .retail-contact-person,
+  .retail-contacts:focus-within .retail-contact-person {
+    opacity: 1;
+    transform: none;
+  }
+  .retail-contact-person__name {
+    color: #fff;
+  }
+  .retail-contact-person__role {
+    letter-spacing: 0.16em;
+  }
+  .retail-contact-person__lines {
+    display: grid;
+    gap: 0;
+    margin-top: 1.25rem;
+  }
+  .retail-contact-line {
+    display: grid;
+    grid-template-columns: 4.4rem minmax(0, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.8rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.55;
+    transition: color var(--dur-hover) ease, padding-left var(--dur-hover) var(--ease-out);
+  }
+  .retail-contact-line:last-child {
+    border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .retail-contact-line:hover,
+  .retail-contact-line:focus-visible {
+    color: var(--color-gold);
+    padding-left: 0.45rem;
+  }
+  .retail-contact-line__label {
+    color: rgb(255 255 255 / 0.55);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding-top: 0.26rem;
+  }
+  .retail-contact-website {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 2.25rem;
+    min-height: 2.75rem;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .retail-contact-website:hover {
+    color: var(--color-gold);
+  }
+  .retail-contact-website svg {
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  .retail-contact-website:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .retail-contacts__rule,
+    .retail-contact-person {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .retail-contacts__rule {
+      transform: scaleX(1) !important;
+    }
+    .retail-selector,
+    .retail-selector__control,
+    .retail-contact-line,
+    .retail-contact-website svg {
+      transition: none !important;
+    }
+  }
+}

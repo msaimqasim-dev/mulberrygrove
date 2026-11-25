@@ -39,18 +39,6 @@ export const ArrowUpRight = (props: IconProps) => (
   </Icon>
 );
 
-export const PauseIcon = (props: IconProps) => (
-  <Icon {...props}>
-    <path d="M9 6v12M15 6v12" />
-  </Icon>
-);
-
-export const PlayIcon = (props: IconProps) => (
-  <Icon {...props}>
-    <path d="M8 6l10 6-10 6z" />
-  </Icon>
-);
-
 export const CloseIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M5 5l14 14M19 5L5 19" />

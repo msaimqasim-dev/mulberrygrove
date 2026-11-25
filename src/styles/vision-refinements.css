@@ -1,0 +1,52 @@
+/* Inner-page-only Vision refinement. Home and shared global styles are untouched. */
+@layer components {
+  .vision-hero {
+    height: 67svh;
+    min-height: 27rem;
+    max-height: 42rem;
+  }
+  @media (max-width: 1023px) {
+    .vision-hero {
+      height: 68svh;
+      min-height: 25rem;
+    }
+  }
+
+  .vision-section {
+    padding-block: clamp(3.5rem, 5.6vw, 5.5rem);
+  }
+
+  .vision-section[aria-labelledby="vision-peace-heading"] > .mg-container > .grid {
+    align-items: center;
+    row-gap: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .vision-section[aria-labelledby="vision-peace-heading"] > .mg-container > .grid > :last-child {
+    padding-top: 0;
+  }
+
+  .vision-section[aria-labelledby="vision-peace-heading"] .image-reveal + .image-reveal {
+    margin-top: 1.75rem;
+  }
+
+  .vision-section[aria-labelledby="vision-masterplan-heading"] .vision-plan-sheet {
+    min-height: 30rem;
+  }
+  @media (min-width: 1024px) {
+    .vision-section[aria-labelledby="vision-masterplan-heading"] .vision-plan-sheet {
+      min-height: min(68svh, 43rem);
+    }
+  }
+
+  /* The seven-column plan now uses a larger complete plan sheet. */
+  .vision-plan-sheet__frame {
+    width: min(100%, 27rem);
+  }
+  @media (min-width: 1024px) {
+    .vision-plan-sheet__frame {
+      width: auto;
+      max-width: none;
+      height: min(65svh, 42rem);
+    }
+  }
+}
