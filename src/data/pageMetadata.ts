@@ -10,7 +10,7 @@ export const pageMetadata = {
   [routes.vision]: {
     title: "Vision – Mulberry Grove",
     description:
-      "Just north of Columbus, GA and encompassing over 1,000 acres, Mulberry Grove introduces a thoughtfully planned community that is worlds away from the hustle and bustle of everyday life.",
+      "Just north of Columbus, GA and encompassing over 1,100 acres, Mulberry Grove introduces a thoughtfully planned community that is worlds away from the hustle and bustle of everyday life.",
   },
   [routes.residential]: {
     title: "Residential – Mulberry Grove",

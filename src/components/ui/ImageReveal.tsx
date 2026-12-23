@@ -14,6 +14,7 @@ interface Props {
   delay?: number;
   eager?: boolean;
   zoomOnHover?: boolean;
+  mediaOverlay?: ReactNode;
   children?: ReactNode;
 }
 
@@ -21,7 +22,7 @@ interface Props {
  * Image that is unveiled by a directional mask while settling from a soft zoom.
  * The outer frame keeps its dimensions, so there is no layout shift.
  */
-export function ImageReveal({ image, sizes, className, from = "bottom", delay = 0, eager = false, zoomOnHover = false, children }: Props) {
+export function ImageReveal({ image, sizes, className, from = "bottom", delay = 0, eager = false, zoomOnHover = false, mediaOverlay, children }: Props) {
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
     <div
@@ -33,6 +34,7 @@ export function ImageReveal({ image, sizes, className, from = "bottom", delay = 
       <div className="image-reveal__clip">
         <div className="image-reveal__media">
           <SiteImg image={image} sizes={sizes} loading={eager ? "eager" : "lazy"} />
+          {mediaOverlay}
         </div>
       </div>
       {children}

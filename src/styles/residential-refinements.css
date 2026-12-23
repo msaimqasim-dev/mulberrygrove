@@ -6,4 +6,8 @@
     line-height: 1.04;
     text-wrap: balance;
   }
+
+  .residential-feature__image--contain .image-reveal__media > img {
+    object-fit: contain;
+  }
 }

@@ -15,7 +15,7 @@ import { cn } from "@/utils/cn";
 /**
  * 03 — Masterplan ("Peace of Place.").
  * Compact editorial layout with no scroll pinning: the real client plan as a
- * preview, the approved heading and excerpt, the three approved figures counted
+ * preview, the approved heading and excerpt, the approved figures counted
  * once, and an accessible enlarged view. Text comes first on mobile.
  */
 export function VisionSection() {
@@ -54,7 +54,7 @@ export function VisionSection() {
               <p className="body-lg text-ink/80">{vision.summary}</p>
             </AnimatedReveal>
 
-            <dl ref={stats.ref} className={cn("rg mt-12 grid grid-cols-3 gap-x-5 lg:mt-14 lg:gap-x-8", stats.inView && "is-visible")}>
+            <dl ref={stats.ref} className={cn("rg mt-12 grid grid-cols-2 gap-x-5 lg:mt-14 lg:gap-x-8", stats.inView && "is-visible")}>
               {vision.stats.map((stat, i) => (
                 <div key={stat.label} className="relative flex flex-col-reverse gap-4 pt-7" style={{ "--d": `${0.2 + i * 0.12}s` } as CSSProperties}>
                   <span aria-hidden="true" className="rg-line absolute inset-x-0 top-0 h-px bg-navy" />

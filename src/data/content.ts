@@ -38,12 +38,10 @@ export const content = {
     heading: "Peace of Place.",
     /** Homepage excerpt: the first two sentences of the approved paragraph, verbatim. */
     summary:
-      "Just north of Columbus, GA and encompassing over 1,000 acres, Mulberry Grove introduces a thoughtfully planned community that is worlds away from the hustle and bustle of everyday life. Nestled among 30 acres of lakes and 138 acres of greenway, our community will offer a neighborhood environment complete with beautiful residences, convenient retail, community spaces and abundant greenspace.",
-    /** The three approved figures, counted once on the homepage. */
+      "Just north of Columbus, GA and encompassing over 1,100 acres, Mulberry Grove introduces a thoughtfully planned community that is worlds away from the hustle and bustle of everyday life. Nestled among 30 acres of lakes, our community will offer a neighborhood environment complete with beautiful residences, convenient retail, community spaces and abundant greenspace.",
     stats: [
-      { prefix: "Over", value: 1000, label: "acres" },
+      { prefix: "Over", value: 1100, label: "acres" },
       { prefix: "", value: 30, label: "acres of lakes" },
-      { prefix: "", value: 138, label: "acres of greenway" },
     ],
     cta: { label: "View Masterplan" },
     /** Image description (alt/dialog label) — from the plan's own title block. */
@@ -152,13 +150,13 @@ export const content = {
     },
     peaceOfPlace: {
       heading: "Peace of Place.",
-      body: "Just north of Columbus, GA and encompassing over 1,000 acres, Mulberry Grove introduces a thoughtfully planned community that is worlds away from the hustle and bustle of everyday life. Nestled among 30 acres of lakes and 138 acres of greenway, our community will offer a neighborhood environment complete with beautiful residences, convenient retail, community spaces and abundant greenspace. Paths and trails for hiking and biking. Lakes and parks for relaxation and recreation. All of it perfectly suited to its natural surroundings, allowing for a slower pace and a true sense of place.",
+      body: "Just north of Columbus, GA and encompassing over 1,100 acres, Mulberry Grove introduces a thoughtfully planned community that is worlds away from the hustle and bustle of everyday life. Nestled among 30 acres of lakes and 138 acres of greenway, our community will offer a neighborhood environment complete with beautiful residences, convenient retail, community spaces and abundant greenspace. Paths and trails for hiking and biking. Lakes and parks for relaxation and recreation. All of it perfectly suited to its natural surroundings, allowing for a slower pace and a true sense of place.",
     },
     masterPlan: {
       /** Wording from the client's Mulberry Grove Presentation (Slide 03). */
       heading: "Master Plan",
       stats: [
-        { prefix: "Over", value: 1000, label: "acres" },
+        { prefix: "Over", value: 1100, label: "acres" },
         { prefix: "", value: 30, label: "acres of lakes" },
         { prefix: "", value: 138, label: "acres of greenway" },
       ],
@@ -317,7 +315,7 @@ export const content = {
     },
     vision: {
       title: "Vision – Mulberry Grove",
-      description: "Just north of Columbus, GA and encompassing over 1,000 acres, Mulberry Grove introduces a thoughtfully planned community that is worlds away from the hustle and bustle of everyday life.",
+      description: "Just north of Columbus, GA and encompassing over 1,100 acres, Mulberry Grove introduces a thoughtfully planned community that is worlds away from the hustle and bustle of everyday life.",
     },
     residential: {
       title: "Residential – Mulberry Grove",

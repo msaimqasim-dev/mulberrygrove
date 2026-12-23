@@ -28,7 +28,11 @@ export function CommunityLocationSection() {
           {/* Photograph */}
           <div className="lg:col-span-5">
             <div className="coord__mask relative h-full min-h-[22rem] lg:min-h-[30rem]">
-              <SiteImg image={photo} sizes="(min-width: 1024px) 40vw, 92vw" className="absolute inset-0 h-full w-full object-cover" />
+              <SiteImg
+                image={photo}
+                sizes="(min-width: 1024px) max(40vw, 60rem), max(92vw, 33rem)"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
             </div>
           </div>
 

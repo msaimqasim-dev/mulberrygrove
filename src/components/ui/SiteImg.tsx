@@ -17,6 +17,8 @@ export function SiteImg({ image, sizes, loading = "lazy", decorative = false, st
       src={image.src}
       srcSet={image.srcSet}
       sizes={image.srcSet ? sizes : undefined}
+      width={image.width}
+      height={image.height}
       alt={decorative ? "" : image.alt}
       loading={loading}
       decoding="async"

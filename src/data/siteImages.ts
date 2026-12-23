@@ -5,18 +5,17 @@ import visionAerialHero from "@/assets/vision/mulberry-grove-aerial-hero.webp";
 import visionAerialStage01 from "@/assets/vision/mulberry-grove-aerial-stage-01.webp";
 import visionAerialStage02 from "@/assets/vision/mulberry-grove-aerial-stage-02.webp";
 import visionAerialStage03 from "@/assets/vision/mulberry-grove-aerial-stage-03.webp";
-import visionAerialStage04 from "@/assets/vision/mulberry-grove-aerial-stage-04.webp";
 import visionWaterwaySunset from "@/assets/vision/mulberry-grove-waterway-sunset.webp";
 import visionWoodlandCanopy from "@/assets/vision/mulberry-grove-woodland-canopy.webp";
 import residentialAerial from "@/assets/residential/mulberry-grove-residential-aerial.webp";
-import stoneMartinAerial from "@/assets/residential/stone-martin-neighborhood-aerial.webp";
-import greystoneExterior from "@/assets/residential/greystone-apartment-exterior.webp";
 
 export interface SiteImage {
   /** Stable image identifier. */
   id: string;
   src: string;
   srcSet?: string;
+  width?: number;
+  height?: number;
   /** Optional higher-resolution file for enlarged views. */
   fullSrc?: string;
   /** Optional small version for thumbnails (falls back to `src`). */
@@ -41,7 +40,7 @@ function clientImage(
   slug: string,
   widths: number[],
   alt: string,
-  options: Pick<SiteImage, "focal" | "fullSrc" | "thumbSrc"> = {},
+  options: Pick<SiteImage, "focal" | "fullSrc" | "thumbSrc" | "width" | "height"> = {},
 ): SiteImage {
   const url = (width: number) => `${CLIENT_IMAGE_DIR}${slug}-${width}.webp`;
   return {
@@ -137,10 +136,11 @@ export const siteImages = {
     ),
     apartments: clientImage(
       "residential-apartments",
-      "front image.jpg",
-      "front-image",
+      "Pool.jpg",
+      "greystone-card-pool",
       [640, 960, 1440],
-      "Corner view of a Greystone apartment building and its landscaped lawn",
+      "Overhead view of the Greystone swimming pool, blue umbrellas, and apartment buildings",
+      { width: 960, height: 640 },
     ),
   },
 
@@ -162,20 +162,22 @@ export const siteImages = {
     ),
     greystone: clientImage(
       "partners-greystone",
-      "building ext.jpg",
-      "building-ext",
+      "pool 2.jpg",
+      "greystone-partner-pool",
       [768, 1280, 1920],
-      "Greystone apartment buildings beside a sidewalk and lawn",
+      "View across the Greystone swimming pool toward the apartment buildings",
+      { width: 1280, height: 853 },
     ),
   },
 
   /* 05 — Community & Location teaser ---- */
   communityTeaser: clientImage(
     "community-teaser",
-    "Sunset.png",
-    "sunset-waterway",
-    [640, 960, 1313],
-    "A colorful sunset reflected in a wooded waterway",
+    "660A7742.JPG",
+    "mulberry-grove-two-lakes",
+    [640, 960, 1440],
+    "Aerial view of two lakes in the woodland around the Mulberry Grove development",
+    { focal: "64% 40%", width: 960, height: 640 },
   ),
 
   /* 08 — Retail ------------------------------------- */
@@ -278,16 +280,14 @@ export const siteImages = {
         license: "Client-owned",
         status: "client-asset",
       },
-      {
-        id: "vision-aerial-04",
-        src: visionAerialStage04,
-        thumbSrc: visionAerialStage04,
-        alt: "Aerial view of single-family homes, apartment buildings, and surrounding green forest canopy at Mulberry Grove",
-        source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/DJI_0390-scaled.jpg",
-        credit: "Client asset — Mulberry Grove aerial photograph (DJI_0390)",
-        license: "Client-owned",
-        status: "client-asset",
-      },
+      clientImage(
+        "vision-aerial-04",
+        "DJI_0026-Pano.jpg",
+        "dji-0026-pano",
+        [768, 1440, 1920],
+        "Aerial view along the Mulberry Grove entrance road toward buildings and surrounding woodland",
+        { thumbSrc: `${CLIENT_IMAGE_DIR}dji-0026-pano-320.webp`, width: 1440, height: 1112 },
+      ),
     ] satisfies SiteImage[],
   },
 
@@ -331,24 +331,22 @@ export const siteImages = {
       status: "client-asset",
       focal: "50% 60%",
     } satisfies SiteImage,
-    stoneMartin: {
-      id: "residential-stone-martin",
-      src: stoneMartinAerial,
-      alt: "Aerial view of single-family homes along tree-lined neighborhood streets",
-      source: "https://mulberry.business-website.com/wp-content/uploads/2026/05/Aerial-Stone-Martin2.png",
-      credit: "Client asset — client media library (Aerial-Stone-Martin2)",
-      license: "Client-owned",
-      status: "client-asset",
-    } satisfies SiteImage,
-    greystone: {
-      id: "residential-greystone",
-      src: greystoneExterior,
-      alt: "Exterior of a three-story apartment building with a landscaped lawn",
-      source: "https://mulberry.business-website.com/wp-content/uploads/2026/05/front-ext.jpg",
-      credit: "Client asset — client media library (Greystone apartment images)",
-      license: "Client-owned",
-      status: "client-asset",
-    } satisfies SiteImage,
+    stoneMartin: clientImage(
+      "residential-stone-martin",
+      "Stone Martin — Actual Mulberry Grove entrance.jpg",
+      "stone-martin-entrance",
+      [640, 960, 1500],
+      "Stone Mulberry Grove entrance monument beside a landscaped road",
+      { width: 960, height: 640 },
+    ),
+    greystone: clientImage(
+      "residential-greystone",
+      "Poolside 2.jpg",
+      "greystone-residential-pool",
+      [640, 960, 1500],
+      "Greystone swimming pool and deck with apartment buildings in the background",
+      { width: 960, height: 640 },
+    ),
   },
 
   // Responsive files served separately so new photography does not enlarge the
@@ -374,24 +372,27 @@ export const siteImages = {
       focal: "50% 27%",
     } satisfies SiteImage,
     nature: {
-      landscape: {
-        id: "community-nature-landscape",
-        src: "/images/community/woodland-and-lakes-1440.webp",
-        srcSet: "/images/community/woodland-and-lakes-768.webp 768w, /images/community/woodland-and-lakes-1440.webp 1440w",
-        alt: "Aerial view of wooded land and lakes beside the roads around Mulberry Grove",
-        source: "https://mulberry.business-website.com/wp-content/uploads/2025/06/660A7710-scaled.jpg",
-        credit: "Client website media library, photograph 660A7710",
-        license: "Client-published imagery",
-        status: "client-asset",
-        focal: "64% 18%",
-      } satisfies SiteImage,
+      video: {
+        src: "/videos/315-lake-3.mp4",
+        poster: {
+          id: "community-nature-landscape",
+          src: `${CLIENT_IMAGE_DIR}315-lake-3-poster.webp`,
+          width: 1280,
+          height: 720,
+          alt: "Aerial view of mist drifting over a wooded lake at Mulberry Grove",
+          source: "315 Lake 3.webm",
+          credit: "Frame from client-supplied footage",
+          license: "Client-owned",
+          status: "client-asset",
+        } satisfies SiteImage,
+      },
       trail: clientImage(
         "community-nature-trail",
-        "Sunset.jpeg",
-        "sunset-nature",
+        "Mulberry-Grove-12-18-26.jpg",
+        "mulberry-grove-dec-18",
         [480, 768, 1024],
-        "Sunset over a winding waterway surrounded by trees",
-        { focal: "57% 50%" },
+        "Low sun over woodland and a calm lake at Mulberry Grove",
+        { width: 768, height: 512 },
       ),
       lifestyle: {
         id: "community-nature-lifestyle",

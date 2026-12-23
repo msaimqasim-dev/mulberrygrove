@@ -1,13 +1,49 @@
+import { useEffect, useState } from "react";
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { Container } from "@/components/ui/Container";
 import { ImageReveal } from "@/components/ui/ImageReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { content } from "@/data/content";
 import { siteImages } from "@/data/siteImages";
+import { useInView } from "@/hooks/useInView";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+
+function LakeVideo({ src, poster }: { src: string; poster: string }) {
+  const { ref, inView } = useInView<HTMLVideoElement>({ rootMargin: "0px", once: false });
+  const [hasPlayed, setHasPlayed] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!inView || !video) return;
+    video.play().catch(() => {
+      // Keep the still frame visible when autoplay is unavailable.
+    });
+    return () => video.pause();
+  }, [inView, ref]);
+
+  return (
+    <video
+      ref={ref}
+      className="absolute inset-0 h-full w-full object-cover"
+      style={{ opacity: hasPlayed ? 1 : 0 }}
+      src={inView || hasPlayed ? src : undefined}
+      poster={poster}
+      autoPlay={inView}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      onPlaying={() => setHasPlayed(true)}
+      onError={() => setHasPlayed(false)}
+    />
+  );
+}
 
 export function CommunityNatureSection() {
   const { community } = content;
   const images = siteImages.communityPage.nature;
+  const reduced = usePrefersReducedMotion();
 
   return (
     <section className="community-page-section bg-paper" aria-labelledby="community-nature-heading">
@@ -28,10 +64,11 @@ export function CommunityNatureSection() {
 
         <div className="community-nature-images mt-9 lg:mt-10">
           <ImageReveal
-            image={images.landscape}
+            image={images.video.poster}
             sizes="(min-width: 1024px) 54vw, 92vw"
             from="bottom"
             className="community-nature-main"
+            mediaOverlay={!reduced && <LakeVideo src={images.video.src} poster={images.video.poster.src} />}
           />
           <div className="community-nature-supports">
             <ImageReveal

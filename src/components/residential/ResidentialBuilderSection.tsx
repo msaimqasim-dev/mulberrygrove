@@ -43,7 +43,7 @@ export function ResidentialBuilderSection({ builder, layout, tone = "white" }: P
               sizes="(min-width: 1024px) 54vw, 92vw"
               from={imageLeft ? "left" : "right"}
               zoomOnHover
-              className="residential-feature__image"
+              className={cn("residential-feature__image", builder.imageKey === "stoneMartin" && "residential-feature__image--contain")}
             />
           </div>
 
